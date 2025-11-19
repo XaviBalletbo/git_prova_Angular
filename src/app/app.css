@@ -1,0 +1,130 @@
+.start-screen, .game-screen, .ranking-screen {
+  text-align: center;
+  padding: 20px;
+}
+
+.form-container {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.form-input {
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.shuffle-control {
+  margin: 20px 0;
+}
+
+.shuffle-buttons button {
+  padding: 10px 15px;
+  margin: 0 10px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(5, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-front {
+  background: white;
+  transform: rotateY(180deg);
+}
+
+.card-front img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.card-back {
+  background: #2196F3;
+  color: white;
+  font-size: 24px;
+}
+
+.card.matched .card-front {
+  background: #8BC34A;
+}
+
+.start-btn, .ranking-btn, .back-btn {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.start-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.ranking-btn {
+  background: #2196F3;
+  color: white;
+}
+
+.back-btn {
+  background: #f44336;
+  color: white;
+}
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}

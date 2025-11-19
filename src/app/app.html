@@ -1,0 +1,111 @@
+
+@if (!showGame && !showRanking) {
+  <div class="start-screen">
+    <h1>🎮 Joc de la Memòria</h1>
+    
+    <div class="form-container">
+      <input 
+        [(ngModel)]="playername" 
+        placeholder="Escriu el teu nom"
+        class="form-input"
+      >
+      
+      <div class="shuffle-control">
+        <label>Voltes per barrejar:</label>
+        <div class="shuffle-buttons">
+          <input type="number" min="1" max="10" (click)="shuffleTime = shuffleTime +1" [disabled]="shuffleTime >= 10">
+        </div>
+      </div>
+      
+      <button (click)="startGame()" [disabled]="!playername.trim()" class="start-btn">
+        Començar Partida
+      </button>
+      
+      <button (click)="showRankingView()" class="ranking-btn">
+        Veure Rànquing
+      </button>
+    </div>
+  </div>
+}
+
+@if (showGame && !showRanking) {
+  <div class="game-screen">
+    <div class="game-info">
+      <h2>Jugador: {{ playername }}</h2>
+      <p>Moviments: {{ moves }} | Parelles: {{ matchedPairs }}/{{ img.length / 2 }}</p>
+      <p>Barreges: {{ shuffleTime }}</p>
+    </div>
+
+    <div class="cards-container">
+      @for (card of randomImg; track card.id) {
+        <div 
+          class="card" 
+          [class.flipped]="card.flipped || showCards"
+          [class.matched]="card.matched"
+          (click)="onCardClick(card)"
+        >
+          <div class="card-inner">
+            <!-- Cara frontal (imatge) -->
+            <div class="card-front">
+              <img [src]="card.image" [alt]="'Carta ' + card.id" class="card-image">
+            </div>
+          
+            <div class="card-back">
+              <span>?</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (showCards) {
+      <div class="message">
+        <h3>Memoritza les cartes!</h3>
+        <p>Tens 5 segons...</p>
+      </div>
+    }
+
+    @if (matchedPairs === img.length / 2) {
+      <div class="win-message">
+        <h3>Has guanyat!</h3>
+        <p>Has fet {{ moves }} moviments</p>
+      </div>
+    }
+
+    <button (click)="newGame()" class="back-btn">Tornar al Inici</button>
+  </div>
+}
+<!-- Pantalla de rànquing -->
+@if (showRanking) {
+ <div class="ranking-screen">
+  <h1>🏆 Rànquing</h1>
+
+  <table class="ranking-table">
+    <thead>
+      <tr>
+        <th>Posició</th>
+        <th>Jugador</th>
+        <th>Moviments</th>
+        <th>Barreges</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (player of ranking; track $index; let i = $index) {
+        <tr>
+          <td>#{{ i + 1 }}</td>
+          <td>{{ player.playerName }}</td>
+          <td>{{ player.moves }}</td>
+          <td>{{ player.shuffleTime }}</td>
+        </tr>
+      }
+      @if (ranking.length === 0) {
+        <tr>
+          <td colspan="4" class="no-results">Encara no hi ha resultats</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <button (click)="newGame()" class="back-btn">Nova Partida</button>
+</div>
+}
